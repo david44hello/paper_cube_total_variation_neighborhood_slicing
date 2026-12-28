@@ -1,0 +1,99 @@
+Source and license notices for the Lean formalization
+
+The root LICENSE governs new work. Earlier permissions remain in force.
+See also lean/NOTICE. References to THIRD_PARTY.md in the entropy
+source headers refer here to lean/THIRD_PARTY_LogConcaveEntropy278.md.
+
+Shared entropy modules
+
+Copyright (C) Dave Goel 2026–now. The following files also appear in the
+formalization of Rotated Cubes Attain Sharp Rates for Entropy Deficit
+Loss Under Projection and Entropy Gain Under Subgaussian Noise.
+The earlier CC-BY-NC-SA-4.0 grant for these modules remains in force.
+https://github.com/david44hello/paper_isotropic_log_concave_projection_entropy/commit/ca690d35540cc4d4afbb882d2450b8a65f56eef2
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+
+  lean/LogConcaveEntropy278/Affine.lean
+  lean/LogConcaveEntropy278/Basic.lean
+  lean/LogConcaveEntropy278/Coordinates.lean
+  lean/LogConcaveEntropy278/Deficit.lean
+  lean/LogConcaveEntropy278/Density.lean
+  lean/LogConcaveEntropy278/Finiteness.lean
+  lean/LogConcaveEntropy278/Gaussian.lean
+  lean/LogConcaveEntropy278/Peak.lean
+  lean/LogConcaveEntropy278/Product.lean
+  lean/LogConcaveEntropy278/Profile.lean
+  lean/LogConcaveEntropy278/Tail.lean
+  lean/LogConcaveEntropy278/Tensor.lean
+  lean/LogConcaveEntropy278/Uniform.lean
+
+Third-party source excerpts
+
+The excerpts below retain their upstream Apache-2.0 terms. Their original
+copyright notices and credits remain with the code. The paths to the
+license texts below are relative to the repository root.
+
+EllipticRegularityLean
+Selected Prékopa–Leindler and Brunn–Minkowski declarations with revised
+imports. The license text is in lean/licenses/LICENSE.elliptic.
+
+lean/CubeTV/Brunn/PDEFoundation/Ambient/Basic.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/Ambient/Basic.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+
+lean/CubeTV/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+
+Google DeepMind formal-papers
+Selected PaperLib declarations on relative differential entropy and
+integrals of quadratic forms, with imports adjusted for Lean 4.37.1.
+The license text is in lean/licenses/LICENSE.paperlib.
+
+lean/LogConcaveEntropy278/Port/PaperLib/InformationTheory/Entropy/Differential.lean
+https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/InformationTheory/Entropy/Differential.lean
+
+lean/LogConcaveEntropy278/Port/PaperLib/InformationTheory/KullbackLeibler/MultivariateGaussian.lean
+https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/InformationTheory/KullbackLeibler/MultivariateGaussian.lean
+
+Google DeepMind formal-papers-2026
+lean/LogConcaveEntropy278/Port/Papers/arxiv_2605_04246/Measures.lean
+lean/LogConcaveEntropy278/Port/Papers/arxiv_2605_04246/Setup.lean
+https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2605.04246
+Selected declarations with revised imports and a simplified proof step
+for Gaussian entropy. The license text is in lean/licenses/Apache-2.0.txt.
+
+The upstream formalization adapts Globally Solving Unbalanced Optimal
+Transport and Density Control for Gaussian Distributions by Haruto
+Nakashima, Siddhartha Ganguly and Kenji Kashima, copyright 2026 the
+authors, CC BY 4.0. The original paper attribution, description of the
+translation into Lean and warranty disclaimer remain in both files.
+No endorsement is implied.
+https://arxiv.org/abs/2605.04246
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Tau Ceti
+lean/LogConcaveEntropy278/Port/TauCeti/
+https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+For these upstream headers, LICENSE refers to the Tau Ceti license
+reproduced in lean/licenses/LICENSE.tauceti. The excerpts select
+declarations on convexity, measures, probability and linear algebra
+and adjust imports for Lean 4.37.1.

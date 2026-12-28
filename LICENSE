@@ -1,0 +1,13 @@
+New Lean source files and documentation
+Copyright (C) Dave Goel 2026--now. All rights reserved.
+
+The reservation applies only to new material. The thirteen shared files
+in lean/LogConcaveEntropy278/ listed in NOTICE retain the permissions
+granted at revision ca690d35540cc4d4afbb882d2450b8a65f56eef2.
+The third-party excerpts under lean/CubeTV/Brunn/ and
+lean/LogConcaveEntropy278/Port/ retain their original terms.
+See NOTICE, lean/NOTICE and the license texts in lean/licenses/.
+
+Manuscript and its source
+Copyright (C) Dave Goel 2026--now. All rights reserved.
+The terms of the manuscript are separate from those of the Lean work.
