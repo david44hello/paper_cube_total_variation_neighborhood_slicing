@@ -929,10 +929,8 @@ private lemma strip_induction :
         constructor
         · intro hx
           refine ⟨hK_sub hx, ?_⟩
-          -- For any s ∈ (0, 1), Fin.cons (s * |x 0|) (fun i => s * x i.succ)? Simpler:
-          -- if |x 0| < 1, |x 0| ∈ [0, 1), pick t = max (|x 0|) (1/2) or use nestedness!
-          -- Better: x_rest = fun i => x i.succ ∈ Kslice |x 0|!
-          -- For any k : ℕ, (1 - 1/(k+2)) • x ∈ K (since 0 ∈ K) and has |first coord| < 1!
+          -- Contract x toward the origin so its first coordinate lies strictly between −1 and 1.
+          -- Reflection symmetry reduces the slice parameter to its absolute value.
           have hx_rest : ∀ ε : ℝ, 0 < ε → ε < 1 → |(1 - ε) * x j.succ| ≤ volFrac K := by
             intro ε hε0 hε1
             have hmem : (1 - ε) • x ∈ K := by
@@ -950,17 +948,9 @@ private lemma strip_induction :
               · rw [ht_def, abs_of_nonneg hsign]; change Fin.cons ((1 - ε) * x 0) _ ∈ K; rw [hcon]; exact hmem
               · rw [ht_def, abs_of_neg (lt_of_not_ge hsign), hslice_even]
                 change Fin.cons ((1 - ε) * x 0) _ ∈ K; rw [hcon]; exact hmem
-            -- If t = 0, use nestedness: Kslice (1/2) ⊆ Kslice 0 and vol = vol? Actually t = 0:
-            -- Wait: Kslice 0 might be larger than Kslice (1/2)? NO! Kslice 0 = Kslice (1/2) by continuity?
-            -- Actually if t = 0, pick t' ∈ (0, 1) and check: for ANY y ∈ Kslice 0, does y ∈ coordStrip j p?
-            -- Let's check: (1 - ε) • x ∈ K and Fin.cons (1/2) 0 ∈ K? Not necessarily if 1/2 > b, wait b = 1 so Fin.cons (1/2) 0 ∈ K!
-            -- Better: since Kslice (1/2) = coordStrip j p and 0 ∈ coordStrip j p, Fin.cons (1/2) 0 ∈ K!
-            -- Even simpler: Kslice 0 is closed convex and vol(Kslice 0) ≤ 2^m * p? Wait: f(0) could be > p?
-            -- NO! Since f is antitone and log-concave and f(t) = p on (0, 1), could f(0) > p?
-            -- If y ∈ Kslice 0 and Fin.cons (1/2) 0 ∈ K, then for any θ ∈ (0, 1),
-            -- (1 - θ) • Fin.cons 0 y + θ • Fin.cons (1/2) 0 = Fin.cons (θ/2) ((1 - θ) • y) ∈ K!
-            -- So (1 - θ) • y ∈ Kslice (θ/2) = coordStrip j p for ALL θ ∈ (0, 1)!
-            -- Taking θ → 0 gives y ∈ coordStrip j p!!
+            -- For the central slice, take a convex combination with the point at height 1/2
+            -- whose transverse coordinates vanish. The resulting slice is at height θ/2,
+            -- where the strip bound holds. Letting θ tend to zero recovers the central bound.
             have hhalf : Fin.cons (1 / 2 : ℝ) (0 : Space m) ∈ K := by
               have h0_strip : (0 : Space m) ∈ coordStrip j (volFrac K) :=
                 ⟨by rw [Witnesses.cube_eq_pi]; intro i _; simp, by simp [hp_pos.le]⟩

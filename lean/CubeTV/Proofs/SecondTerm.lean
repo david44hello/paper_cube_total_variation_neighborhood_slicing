@@ -12,8 +12,8 @@ namespace CubeTV.Proofs.SecondTerm
 /-!
 # Section 11, Theorem 11.1 Part 1 (`th:second`): Sharp Second Term Under Central Symmetry
 
-We prove that there exist absolute constants `c, C > 0` such that for every `n ≥ 1`
-and every `SymmBody K ⊆ cube n`,
+Assuming `Inputs.Goel278G`, there are absolute constants `c, C > 0` such that for every `n ≥ 1`
+and every symmetric convex body `K ⊆ cube n`,
 `2 * missingFrac K - 4 * (missingFrac K)^2 + c * distCube (unif K) - C * (missingFrac K)^3 ≤ missingTrace K`.
 -/
 

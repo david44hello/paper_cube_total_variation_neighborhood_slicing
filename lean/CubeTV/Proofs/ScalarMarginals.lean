@@ -14,8 +14,8 @@ namespace CubeTV.Proofs.ScalarMarginals
 
 1. `scalar_logConcave_second_moment`: 1D log-concave density on `[-1, 1]` with mean `z` satisfies
    `3 * E[Y^2] - 1 ≤ C * z^2`.
-2. `cube_logConcave_trace_lower`: nD log-concave nonnegative function on `Q_n` satisfies
-   `-(∫ totalScore * f ∂cubeProb) ≥ -C * (∑ (∫ x_i * f)^2) / (∫ f)`.
+2. `cube_logConcave_trace_lower` assumes `n ≥ 1` and measurable `f` nonnegative and log-concave on `Q_n`.
+   For integrable `f` of positive cube integral, `-(∫ totalScore * f ∂cubeProb) ≥ -C * (∑ (∫ x_i * f ∂cubeProb)^2) / (∫ f ∂cubeProb)`.
 3. `cube_bounded_first_moment`: measurable `0 ≤ h ≤ 1` on `Q_n` with mean `b > 0` satisfies
    `∑ (∫ x_i * h ∂cubeProb)^2 ≤ (C * b * √(log(e / b)))^2`.
 -/

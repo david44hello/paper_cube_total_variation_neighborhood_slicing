@@ -34,7 +34,7 @@ abbrev Space (n : ℕ) := Fin n → ℝ
 /-- Invertible linear maps `GL(n, ℝ)`. -/
 abbrev Frame (n : ℕ) := Space n ≃ₗ[ℝ] Space n
 
-/-- Probability densities on `ℝ^n` with respect to Lebesgue measure. -/
+/-- Real-valued functions on `ℝ^n`. The hypotheses on a probability density are imposed separately. -/
 abbrev Density (n : ℕ) := Space n → ℝ
 
 /-- Real `n × n` matrices. -/
@@ -51,7 +51,7 @@ def dilate (r : ℝ) (K : Set (Space n)) : Set (Space n) := (fun x => r • x) '
 /-- Real Lebesgue volume `|K|`. -/
 def vol (K : Set (Space n)) : ℝ := volume.real K
 
-/-- Uniform probability density on `K`. -/
+/-- For measurable `K` of positive finite volume, `unif K` is its uniform probability density. -/
 def unif (K : Set (Space n)) : Density n := K.indicator (fun _ => (vol K)⁻¹)
 
 /-- Squared Euclidean norm `|x|^2 = ∑ i, x_i^2`. -/
@@ -84,7 +84,7 @@ structure EvenLogConcave (f : Density n) : Prop where
   concave : logConcave f
   mass : (∫ x, f x) = 1
 
-/-- Probability measure with density `f` relative to Lebesgue measure. -/
+/-- Measure obtained by weighting Lebesgue measure by `ENNReal.ofReal ∘ f`. It is a probability measure for a measurable nonnegative `f` of integral one. -/
 def law (f : Density n) : Measure (Space n) :=
   volume.withDensity fun x => ENNReal.ofReal (f x)
 
@@ -113,7 +113,7 @@ def isotropicConstant (K : Set (Space n)) : ℝ :=
 /-- Total variation distance between two densities: `(1/2) ∫ |f - g|`. -/
 def tv (f g : Density n) : ℝ := (∫ x, |f x - g x|) / 2
 
-/-- Total variation distance between two measures as supremum over measurable (Borel) sets. -/
+/-- For probability measures, total variation distance is the supremum of absolute mass differences over measurable sets. -/
 def tvMeas (μ ν : Measure (Space n)) : ℝ :=
   ⨆ (A : Set (Space n)) (_ : MeasurableSet A), |μ.real A - ν.real A|
 
@@ -161,7 +161,7 @@ def insertCoord (i : Fin n) (t : ℝ) (y : {j : Fin n // j ≠ i} → ℝ) : Spa
 def coordSlice (K : Set (Space n)) (i : Fin n) (t : ℝ) : Set ({j : Fin n // j ≠ i} → ℝ) :=
   {y | insertCoord i t y ∈ K}
 
-/-- Conditional missing probability `r_i(t) = Pr(X ∉ K | X_i = t)` on the transverse cube. -/
+/-- For measurable `K ⊆ cube n` and uniform `X` on the cube, this gives `Pr(X ∉ K | X_i = t)` for almost every `t ∈ [-1,1]`. -/
 def condMissingProb (K : Set (Space n)) (i : Fin n) (t : ℝ) : ℝ :=
   1 - volume.real (coordSlice K i t) / (2 : ℝ) ^ (n - 1)
 
@@ -292,7 +292,7 @@ def Goel278G_Lemma3_1 : Prop :=
         (∫ x, sqNorm (f x - b - x • v) ∂unifInterval) ≤
           C * (∫ p, sqNorm (f p.1 + f p.2 - (2 : ℝ) • f ((p.1 + p.2) / 2)) ∂μ))
 
-/-- Operator norm bound for a real symmetric `k × k` matrix `M`: `∀ v, vᵀ M v ≤ R |v|^2`. -/
+/-- Upper quadratic form bound `∀ v, vᵀ M v ≤ R |v|^2`. For a covariance matrix and `R ≥ 0`, it bounds the operator norm. -/
 def covOpLe {k : ℕ} (M : Mat k) (R : ℝ) : Prop :=
   ∀ v : Space k, (∑ i : Fin k, ∑ j : Fin k, v i * M i j * v j) ≤ R * sqNorm v
 

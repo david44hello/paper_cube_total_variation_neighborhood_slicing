@@ -28,8 +28,10 @@ The library uses [Mathlib](https://github.com/leanprover-community/mathlib4/tree
 | §10 | Distances under the cube lift (Theorem 1.1 and Corollary 10.2) | `CubeLift.lean` |
 | §11 | The sharp second term under central symmetry, an exact example, and the uniform estimate for the infimum (Theorem 11.1) | `SecondTerm.lean`, `SecondExample.lean`, `../Paper/Statements.lean` |
 | §12 | The sharp comparison with a strip (Theorem 1.4) | `Strip1D.lean`, `StripND.lean` |
-| §13 | Trace in a single block | `BlockFinite.lean` |
-| §14 | Trace bounds under conditioning (Theorem 1.5, lower bound and exponent-2 sharpness) | `BlockCondition.lean`, `BlockSharpness.lean` |
+| §13 | Trace in a single block and the sharpness example for exponent 2 in Theorem 1.5 | `BlockFinite.lean`, `BlockSharpness.lean` |
+| §14 | Trace bounds under conditioning and the lower bound in Theorem 1.5 | `BlockCondition.lean` |
+
+For the body estimate, `Outside.lean` controls the error from removing the exterior. In the positive-distance case in dimension at least two, the proof rescales the body diagonally and intersects it with the cube. `RowFitBody.lean` combines the resulting estimate with the fit by rows. `CubeLift.lean` then uses the body estimate and the invariant fit to prove the entropy bound for even log-concave densities.
 
 The modules in the table are under `CubeTV/Proofs/`. Section 3 first controls one-dimensional marginals and affine regression. The argument in `CentroidMoveAux5.lean` integrates the Hessian of a smoothed negative log density along segments joining quantiles. The resulting bound on a two-coordinate determinant controls the covariances in `CentroidMove.lean`.
 

@@ -1644,7 +1644,7 @@ private lemma dilate_cube_subset_of_missingFrac_lt {k : ℕ} {A : Set (Space k)}
       nlinarith [hj.2]
   linarith [huA xv hxvA]
 
-/-- For `k ≥ 2`, `missingFrac A ≤ a_k` implies `(volFrac A)^2 * missingFrac A ≤ missingTrace A`. -/
+/-- Given `Inputs.Goel278D_Local`, for each `k ≥ 2` some `a_k > 0` makes `(volFrac A)^2 * missingFrac A ≤ missingTrace A` hold for symmetric convex bodies `A ⊆ cube k` with `missingFrac A ≤ a_k`. -/
 private lemma small_missingFrac_bound (hL : Inputs.Goel278D_Local) (k : ℕ) (hk : 2 ≤ k) :
     ∃ ak : ℝ, 0 < ak ∧ ∀ (A : Set (Space k)), SymmBody A → A ⊆ cube k →
       missingFrac A ≤ ak → (volFrac A) ^ 2 * missingFrac A ≤ missingTrace A := by

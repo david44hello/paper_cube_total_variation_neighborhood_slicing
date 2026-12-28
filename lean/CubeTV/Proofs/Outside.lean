@@ -498,7 +498,7 @@ private lemma insertNth_comm_ne {m : ℕ} {i j : Fin (m + 2)} (hij : i ≠ j)
 
 /-! ### Section 2: Overlap bounds, 1D slice profiles, `ℓ_i`, and exponential tail -/
 
-/-- Overlap bounds from `tv_unif_overlap`: `a ≤ e`, `b ≤ 2e`, `v(K) ∈ [1/2, 2]`. -/
+/-- For a symmetric convex body with `e = tv (unif K) (unif (cube n)) ≤ 1/4`, we have `a ≤ e`, `b ≤ 2e` and `v(K) ∈ [1/2, 2]`. -/
 private lemma overlap_bounds {n : ℕ} {K : Set (Space n)} (hK : SymmBody K)
     (he : tv (unif K) (unif (cube n)) ≤ 1 / 4) :
     let e := tv (unif K) (unif (cube n))
@@ -567,7 +567,7 @@ private def sliceV {m : ℕ} (K : Set (Space (m + 2))) (i : Fin (m + 2)) (t : �
   vol {y : Space (m + 1) | (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) => ℝ) i).symm (t, y) ∈ K} /
     (2 : ℝ) ^ (m + 1)
 
-/-- Normalized `(n - 1)`-dimensional slice volume `q_i(t)` of `K ∩ Q_n` at `x_i = t`. -/
+/-- Normalized transverse slice volume of `K` inside the transverse cube. For `|t| ≤ 1` this is the slice of `K ∩ Q_n` at `x_i = t`. -/
 private def sliceQ {m : ℕ} (K : Set (Space (m + 2))) (i : Fin (m + 2)) (t : ℝ) : ℝ :=
   vol {y : Space (m + 1) | y ∈ cube (m + 1) ∧
     (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 2) => ℝ) i).symm (t, y) ∈ K} /
@@ -1469,7 +1469,7 @@ private lemma sliceV_eq_zero_of_excess_zero {m : ℕ} {K : Set (Space (m + 2))} 
   have hnn : 0 ≤ sliceV K i (1 + t) := sliceV_nonneg K i (1 + t)
   nlinarith
 
-/-- Exponential tail bound: for `b_i > 0` and `t > 0`, `v_i(1 + t) ≤ 6 * exp(-t / α_i)`. -/
+/-- For a symmetric convex body with `volFrac K ≤ 2`, `tailLen K i ≤ 1/2` and `b_i > 0`, we have `v_i(1 + t) ≤ 6 * exp(-t / α_i)` for `t > 0`. -/
 private lemma sliceV_exp_tail {m : ℕ} {K : Set (Space (m + 2))} (hK : SymmBody K)
     (hvK : volFrac K ≤ 2) (i : Fin (m + 2))
     (hl : tailLen K i ≤ 1 / 2) (hb : 0 < coordExcess K i) {t : ℝ} (ht : 0 < t) :
@@ -3540,8 +3540,8 @@ set_option maxHeartbeats 600000 in
 /-- **Lemma 7.1 (§7 `lem:outside`).**
 There exist absolute constants `ε₀, c, C > 0` such that for every `n ≥ 1`, every
 origin-symmetric convex body `K ⊆ ℝ^n`, writing `e = tv (unif K) (unif (cube n))`, and
-every `R ≥ 1` with `R * e ≤ ε₀`, there exists a diagonal rescaling `K' ⊆ cube n` (a
-`SymmBody`) and `p ∈ [1/2, 2]` such that:
+every `R ≥ 1` with `R * e ≤ ε₀`, there exist a symmetric convex body `K' ⊆ cube n`
+and `p ∈ [1/2, 2]` such that:
 1. `missingFrac K' ≤ C * R * e`,
 2. `missingTrace K' - 2 * missingFrac K' ≤ p * gap (unif K) + C * e * Real.exp (-c * R)`,
 3. `|distCube (unif K') - distCube (unif K)| ≤ C * e * Real.exp (-c * R)`. -/
