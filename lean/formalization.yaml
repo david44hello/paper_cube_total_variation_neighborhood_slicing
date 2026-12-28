@@ -1,0 +1,208 @@
+version: v0.4
+project:
+  name: "Sharp slicing and entropy stability near the cube, trace bounds and invariant parallelepipeds, with six results conditional on cited estimates"
+  description: >-
+    In every positive dimension let d be the infimum of the total variation distances
+    to uniform laws on centered parallelepipeds. Given Goel's midpoint and section
+    transport lemmas, Theorem 1.1 gives linear entropy stability for even log-concave
+    probability densities with d sufficiently small. Theorem 1.2 gives the sharp
+    slicing bound for origin-symmetric convex bodies in this neighborhood. Both
+    include the equality cases, with constants independent of dimension.
+    The same two lemmas enter Theorem 1.3 on the second moment lost from a cube
+    without a symmetry assumption, Corollary 10.2 on laws invariant under
+    separate block negations and Theorem 11.1 on the second-order trace bound
+    under central symmetry and the uniform bounds on the infimum.
+    Theorem 1.5 uses Goel's local slicing estimate for the
+    trace bound under block reflections. The separate proofs of the examples in Theorems 1.5 and 11.1
+    need no such inputs. Among convex bodies in the cube at fixed positive volume
+    that are invariant under all coordinate reflections, Theorem 1.4 identifies
+    exactly the coordinate strips as maximizers of mean squared radius.
+    Theorem 9.1 gives a fit by
+    an invariant parallelepiped for a finite group and classifies the coordinate
+    sign case. These last two theorems use no additional literature hypotheses.
+  authors: [Dave Goel]
+  responsible_maintainers: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.MG, math.PR, math.FA, math.IT]
+  msc2020: [52A23, 52A40, 60E15, 94A17]
+sources:
+  - title: "Symmetric Convex Bodies within a Small Dimension-Free Total Variation Distance of the Cube Satisfy the Sharp Slicing Conjecture"
+    authors: [Dave Goel]
+    id: "10.5281/zenodo.25678433"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25678434"
+    relationship: formalizes
+    note: "The identifier covers all editions. Statement numbers refer to version 1, December 27, 2026, DOI 10.5281/zenodo.25678434."
+  - title: "A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body"
+    authors: [Dave Goel]
+    id: "10.5281/zenodo.25675795"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25675795"
+    relationship: other
+    note: >-
+      Version 1, Lemmas 3.1 and 4.1. CubeTV.Inputs.Goel278G packages the
+      one-dimensional coupling with uniform marginals, bounded midpoint density,
+      concavity and affine approximation estimates, and the section coupling with
+      midpoint domination and a centered quadratic cost bound under a covariance
+      bound. It is an explicit hypothesis of theorem_1_1, theorem_1_2, theorem_1_3,
+      corollary_10_2 and theorem_11_1 in CubeTV.Paper.
+  - title: "The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies"
+    authors: [Dave Goel]
+    id: "10.5281/zenodo.25671062"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25671062"
+    relationship: other
+    note: >-
+      Version 1, Theorem 1.1. CubeTV.Inputs.Goel278D_Local supplies the linear
+      entropy gap bound for origin-symmetric convex bodies in dimension n ≥ 2
+      at multiplicative Banach–Mazur distance at most 1 + 1/(1000000 n) from
+      the cube. CubeTV.Paper.theorem_1_5 takes this hypothesis for the lower bound.
+  - title: "An O(1) bound for the KLS constant"
+    authors: [Z. Song, X. Zhang]
+    id: "arXiv:2610.01447v3"
+    type: paper
+    location: "https://arxiv.org/abs/2610.01447v3"
+    relationship: other
+    note: >-
+      Theorem 6.1 enters through the proof of Lemma 4.1 of Goel's projection
+      paper. Its Poincaré inequality is an indirect dependency of Goel278G.
+      The compared statements take no separate Poincaré hypothesis.
+related_formalizations:
+  - id: "https://github.com/mathschaeffner/EllipticRegularityLean/commit/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+    relationship: builds-on
+    note: "Selected Prékopa–Leindler and Brunn–Minkowski declarations in CubeTV/Brunn support the convexity and volume arguments for the cube estimates."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/commit/f9d1bd914e884d4f49573abc7aa3f2ba82fec413"
+    relationship: builds-on
+    note: "The entropy arguments use selected Gaussian entropy declarations from the formalization of arXiv:2605.04246. The original attribution and modifications appear in the sources and NOTICE."
+  - id: "https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
+    relationship: builds-on
+    note: "PaperLib supplies relative differential entropy formulas and integrals of quadratic forms used in the Gaussian entropy argument."
+  - id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+    relationship: builds-on
+    note: "Tau Ceti supplies selected results on convex sets, measures, matrices and probability used in the geometric and entropy arguments."
+  - id: "https://github.com/david44hello/paper_isotropic_log_concave_projection_entropy/commit/ca690d35540cc4d4afbb882d2450b8a65f56eef2"
+    relationship: builds-on
+    note: "The thirteen LogConcaveEntropy278 modules listed in the root NOTICE are shared with this formalization on projection and noise. Here they support the passage from convex bodies to even densities near the cube."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+  - name: mathlib
+    version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+status:
+  scope: >-
+    Eight compared statements. Theorems 1.4 and 9.1 need no additional hypotheses
+    from the literature. Theorems 1.1, 1.2, 1.3 and 11.1 and Corollary 10.2 take
+    Goel278G. Theorem 1.5 takes Goel278D_Local. These are explicit propositions
+    passed to the entire compared statements, including both examples.
+    Their proofs are outside this package. The two
+    sharpness constructions have separate proofs independent of those inputs.
+    The eight open proof bodies in RegistryChallenge specify the comparison targets.
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Gemini, ChatGPT]
+      tool_setup: "Gemini and ChatGPT wrote the Lean files."
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CubeTV.Paper
+  statements:
+    - source: >-
+        Theorem 1.1, given Goel278G. For every n ≥ 1 and every even log-concave
+        probability density f on real n-space, write G = 2h(f) − n log 12 − log det Cov(f)
+        with natural logarithms. For absolute c, δ > 0, d ≤ δ implies G ≥ c d,
+        and within this neighborhood G = 0 exactly when f is almost everywhere
+        the uniform density on a centered parallelepiped.
+      lean: CubeTV.Paper.theorem_1_1
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 1.2, given Goel278G. For origin-symmetric convex bodies K in
+        dimension n ≥ 1 with d of the uniform law at most δ, the entropy gap
+        equals −2n log(√12 L_K) and is at least c d for absolute c, δ > 0.
+        The isotropic constant satisfies L_K ≤ 1/√12 with equality exactly
+        for centered parallelepipeds.
+      lean: CubeTV.Paper.theorem_1_2
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 1.3, given Goel278G. For any convex subset of the cube [−1,1]ⁿ,
+        n ≥ 1, let p be its volume fraction, a = 1 − p and T the integral of
+        3 times the squared Euclidean norm minus n over the missing part
+        with respect to uniform cube probability. Then T ≥ 2a − C a^(9/8).
+        If for each coordinate the conditional missing probability is at most
+        τ for almost every coordinate value in [−1,1], then T ≥ (2 + c)a.
+        The three constants C, τ and c are positive and absolute.
+      lean: CubeTV.Paper.theorem_1_3
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 1.4. For every n ≥ 1 and convex body in the cube invariant
+        under all coordinate reflections, with volume fraction p and missing trace T, three times its mean squared radius
+        is at most n − 1 + p² and T ≥ p(1 − p²). Equality in either bound holds
+        exactly for a coordinate strip cut out by abs(x_i) ≤ p in the cube.
+      lean: CubeTV.Paper.theorem_1_4
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 1.5, given Goel278D_Local for both parts of the compared statement. In dimension
+        n ≥ 1, for an integer r ≥ 1, a partition into nonempty blocks of size
+        at most r and a convex body in the cube invariant under negating each
+        block separately, write p for the volume fraction and T for the missing trace. Then T ≥ c_r p²(1 − p) with c_r > 0 depending only on r.
+        For an absolute C > 0, each r ≥ 2 and every ε > 0 there is such an
+        example in some positive dimension with 0 < p < ε and T ≤ C p².
+      lean: CubeTV.Paper.theorem_1_5
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 9.1. In dimension m ≥ 1 let a probability law invariant under
+        a finite subgroup of invertible linear maps be within total variation
+        δ of a uniform law on a centered parallelepiped. For absolute δ₀, C > 0
+        and 0 ≤ δ ≤ δ₀ an invariant centered parallelepiped gives distance at
+        most C δ. The centered parallelepipeds invariant under all coordinate
+        sign changes are precisely products of centered intervals of positive
+        length and two-dimensional diamonds with positive radii on disjoint
+        coordinate sets covering all coordinates.
+      lean: CubeTV.Paper.theorem_9_1
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Corollary 10.2, given Goel278G. In dimension n ≥ 1, for a partition
+        into nonempty blocks and an even log-concave probability density whose
+        law is invariant under separate block negations, let d_B restrict the distance
+        infimum to invertible linear maps commuting with these negations.
+        For absolute c, δ > 0, d_B ≤ δ implies G ≥ c d_B.
+      lean: CubeTV.Paper.corollary_10_2
+      module: RegistryChallenge
+      status: proved
+    - source: >-
+        Theorem 11.1, given Goel278G for all three parts of the compared
+        statement. For every n ≥ 1
+        and origin-symmetric convex body in the cube, T ≥ 2a − 4a² + c d − C a³
+        with absolute c, C > 0 and d evaluated at the uniform law on the body.
+        For every n ≥ 2 and 0 < a < 1/4 there exists such a body with missing
+        fraction a and T = 2a − 4a². In this range, over all origin-symmetric
+        convex subsets of the cube with missing fraction a, the infimum of T
+        lies between 2a − 4a² − C a³ and 2a − 4a² for an absolute C > 0.
+      lean: CubeTV.Paper.theorem_11_1
+      module: RegistryChallenge
+      status: proved

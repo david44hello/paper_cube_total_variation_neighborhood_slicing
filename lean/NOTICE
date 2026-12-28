@@ -1,0 +1,21 @@
+Original Lean code and documentation in this directory:
+Copyright (C) Dave Goel 2026--now. CC-BY-NC-SA-4.0. See ../LICENSE and ../NOTICE.
+
+Third-party components retained under their original Apache-2.0 licenses:
+
+1. `CubeTV/Brunn/` — Selected declarations (Prékopa–Leindler and Brunn–Minkowski)
+   adapted from EllipticRegularityLean
+   (https://github.com/mathschaeffner/EllipticRegularityLean, commit
+   1e29da02bcc6e3c2359a5b8e0559e76d02ec4002). Licensed under Apache-2.0; see
+   `licenses/LICENSE.elliptic`.
+
+2. `LogConcaveEntropy278/` — Selected declarations for Gaussian maximum entropy,
+   density entropy formulas, and convex geometry adapted from:
+   - Google DeepMind `formal-papers-2026` (`arxiv/2605.04246`, commit
+     f9d1bd914e884d4f49573abc7aa3f2ba82fec413), Apache-2.0 (`licenses/Apache-2.0.txt`);
+   - Google DeepMind `formal-papers` (`PaperLib`, commit
+     da9b15ab8c9721efc19d9b9763e6ece65ddc7db7), Apache-2.0 (`licenses/LICENSE.paperlib`);
+   - The Tau Ceti contributors (`TauCeti`, commit
+     8da081f38942c3b2b4930ac863f772106d6ef9d8), Copyright (c) 2026 The Tau Ceti
+     contributors, Apache-2.0 (`licenses/LICENSE.tauceti`).
+   See `THIRD_PARTY_LogConcaveEntropy278.md` for detailed source notes.

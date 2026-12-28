@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CubeTV.Paper.theorem_1_1",
+    "CubeTV.Paper.theorem_1_2",
+    "CubeTV.Paper.theorem_1_3",
+    "CubeTV.Paper.theorem_1_4",
+    "CubeTV.Paper.theorem_1_5",
+    "CubeTV.Paper.theorem_9_1",
+    "CubeTV.Paper.corollary_10_2",
+    "CubeTV.Paper.theorem_11_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
